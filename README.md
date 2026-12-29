@@ -2,11 +2,12 @@
 
 Sistema para pousadas com uma landing page de acomodações e um painel interno para a equipe.
 
-> Em desenvolvimento. No momento, o projeto contém apenas a base do back-end.
+> Em desenvolvimento. A API já tem login, acomodações e hóspedes. Reservas, landing page e painel
+> ainda não foram implementados.
 
 ## Tecnologias
 
-Java 25, Spring Boot 4, PostgreSQL 17, Flyway, Maven e Testcontainers.
+Java 25, Spring Boot 4, Spring Security (JWT), PostgreSQL 17, Flyway, Maven e Testcontainers.
 
 ## Como executar
 
@@ -31,6 +32,25 @@ Pré-requisitos: JDK 25 e Docker em execução.
    No Windows, use `.\mvnw.cmd spring-boot:run`.
 
 4. Acesse <http://localhost:8080/actuator/health>. A resposta deve conter `"status":"UP"`.
+
+## API
+
+| Rota | Acesso | Descrição |
+|---|---|---|
+| `POST /api/auth/login` | Público | Recebe `email` e `senha` e devolve um token válido por 15 minutos |
+| `GET /api/auth/me` | Equipe | Dados do funcionário logado |
+| `GET /api/acomodacoes` | Público | Lista as acomodações ativas |
+| `GET /api/acomodacoes/{id}` | Público | Mostra uma acomodação ativa |
+| `GET /api/painel/acomodacoes` | Equipe | Lista todas as acomodações |
+| `POST /api/acomodacoes` | Administrador | Cadastra uma acomodação |
+| `PUT /api/acomodacoes/{id}` | Administrador | Edita uma acomodação |
+| `DELETE /api/acomodacoes/{id}` | Administrador | Desativa uma acomodação, sem apagar o registro |
+| `GET /api/hospedes` | Equipe | Lista os hóspedes. Aceita `busca`, `pagina` e `tamanho` |
+| `GET /api/hospedes/{id}` | Equipe | Mostra um hóspede |
+| `POST /api/hospedes` | Equipe | Cadastra um hóspede |
+| `PUT /api/hospedes/{id}` | Equipe | Edita um hóspede |
+
+As rotas que não são públicas exigem o cabeçalho `Authorization: Bearer <token>`.
 
 ## Testes
 
