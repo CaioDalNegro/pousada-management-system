@@ -12,6 +12,13 @@ spring:
       # O Flyway cria e altera as tabelas; o Hibernate apenas confere o mapeamento.
       ddl-auto: validate
 
+app:
+  # Usado apenas quando ainda não existe nenhum administrador no banco.
+  admin-inicial:
+    nome: ${ADMIN_NOME:}
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_SENHA:}
+
 management:
   endpoints:
     web:

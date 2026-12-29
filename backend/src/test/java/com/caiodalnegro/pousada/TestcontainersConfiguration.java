@@ -10,7 +10,7 @@ import org.testcontainers.utility.DockerImageName;
  * Sobe um PostgreSQL descartável para os testes, isolado do banco de desenvolvimento.
  */
 @TestConfiguration(proxyBeanMethods = false)
-class TestcontainersConfiguration {
+public class TestcontainersConfiguration {
 
 	// @ServiceConnection configura URL, usuário e senha do datasource automaticamente.
 	@Bean
