@@ -1,0 +1,78 @@
+.apresentacao {
+  padding-block: clamp(3rem, 8vw, 6rem) clamp(11rem, 22vw, 17rem);
+  background: #e9efe6 url('/paisagem.svg') center bottom / cover no-repeat;
+}
+
+.apresentacao h1 {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.apresentacao p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  font-size: 1.125rem;
+}
+
+/* Sobrepõe a busca à parte de baixo da paisagem. */
+.busca {
+  margin-top: -3.5rem;
+}
+
+.secao {
+  padding-block: 4rem;
+}
+
+.secao h2,
+.faixa h2 {
+  font-size: 2rem;
+}
+
+.resumo {
+  margin-top: 0.5rem;
+  color: var(--cor-texto-suave);
+}
+
+.limpar {
+  padding: 0;
+  color: var(--cor-destaque);
+  font: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.faixa {
+  padding-block: 4rem;
+  background: var(--cor-destaque-suave);
+}
+
+.sobre {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.5rem 3rem;
+}
+
+.sobre p + p {
+  margin-top: 1rem;
+}
+
+.contatos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0 0;
+}
+
+.contatos dt {
+  color: var(--cor-texto-suave);
+}
+
+.contatos dd {
+  margin: 0;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}

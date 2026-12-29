@@ -1,0 +1,36 @@
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  align-items: end;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: 0 0.75rem 2rem rgb(24 58 44 / 14%);
+}
+
+.formulario label {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.formulario input {
+  width: 100%;
+  min-width: 0;
+  height: 2.875rem;
+  padding-inline: 0.75rem;
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda-campo);
+  border-radius: calc(var(--raio) / 2);
+}
+
+.formulario button {
+  height: 2.875rem;
+}

@@ -1,0 +1,109 @@
+/* Cores e medidas usadas em todo o projeto. */
+:root {
+  --cor-fundo: #faf9f6;
+  --cor-superficie: #fff;
+  --cor-texto: #1f2a25;
+  --cor-texto-suave: #55625b;
+  --cor-borda: #dedcd3;
+  --cor-borda-campo: #7d8a83;
+  --cor-destaque: #24523f;
+  --cor-destaque-forte: #183a2c;
+  --cor-destaque-claro: #7ba08a;
+  --cor-destaque-suave: #dfe9e2;
+  --raio: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  color: var(--cor-texto);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.6;
+  background: var(--cor-fundo);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--cor-destaque);
+}
+
+:focus-visible {
+  outline: 3px solid var(--cor-destaque);
+  outline-offset: 2px;
+}
+
+/* Classes compartilhadas. O restante fica no .module.css de cada componente. */
+.container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.aviso {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  padding-block: 2rem;
+  color: var(--cor-texto-suave);
+}
+
+.aviso h1 {
+  color: var(--cor-texto);
+}
+
+/* Lido em voz alta, mas invisível na tela. */
+.somente-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.625rem 1.25rem;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  background: var(--cor-destaque);
+  border: 0;
+  border-radius: calc(var(--raio) / 2);
+  cursor: pointer;
+}
+
+.botao:hover {
+  background: var(--cor-destaque-forte);
+}

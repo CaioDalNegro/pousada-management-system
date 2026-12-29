@@ -1,0 +1,21 @@
+.pagina {
+  min-height: 100vh;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  color: #fff;
+  background: var(--cor-destaque);
+}
+
+.cabecalho a {
+  color: inherit;
+}
+
+.conteudo {
+  padding: 2rem 1.5rem;
+}

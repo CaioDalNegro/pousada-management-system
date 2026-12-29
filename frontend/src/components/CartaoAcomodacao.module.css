@@ -1,0 +1,48 @@
+.cartao {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: var(--cor-destaque-suave);
+}
+
+.semFoto {
+  display: grid;
+  place-items: center;
+  color: var(--cor-destaque-claro);
+}
+
+.conteudo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.descricao,
+.detalhes {
+  color: var(--cor-texto-suave);
+}
+
+.detalhes {
+  font-size: 0.875rem;
+}
+
+.preco {
+  display: grid;
+  margin-top: auto;
+}
+
+.preco strong {
+  font-size: 1.25rem;
+}
