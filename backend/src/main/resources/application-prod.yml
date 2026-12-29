@@ -1,0 +1,7 @@
+# Produção: tudo vem de variáveis de ambiente, sem valores padrão.
+# Se alguma faltar, a aplicação não inicia.
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}

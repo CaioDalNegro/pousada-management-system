@@ -1,0 +1,25 @@
+# Banco de dados do ambiente de desenvolvimento.
+name: pousada
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      # Acessível apenas pela própria máquina.
+      - "127.0.0.1:${DB_PORT}:5432"
+    volumes:
+      # Mantém os dados mesmo se o container for removido.
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      # $$ faz a variável ser lida dentro do container.
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres-data:

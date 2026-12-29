@@ -1,0 +1,20 @@
+# Configurações comuns a todos os ambientes.
+spring:
+  application:
+    name: pousada
+  profiles:
+    # Usado quando nenhum perfil é informado. Em produção: SPRING_PROFILES_ACTIVE=prod
+    default: dev
+  jpa:
+    # Evita consultas ao banco escondidas durante a montagem da resposta HTTP.
+    open-in-view: false
+    hibernate:
+      # O Flyway cria e altera as tabelas; o Hibernate apenas confere o mapeamento.
+      ddl-auto: validate
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expõe somente a verificação de saúde da aplicação.
+        include: health

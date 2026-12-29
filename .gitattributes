@@ -1,0 +1,4 @@
+# Normaliza as quebras de linha entre Windows e Linux
+* text=auto
+mvnw text eol=lf
+*.cmd text eol=crlf

@@ -1,0 +1,17 @@
+# Ambiente de desenvolvimento: banco local criado pelo docker-compose.yml.
+spring:
+  config:
+    # Reaproveita o .env da raiz do projeto, o mesmo lido pelo Docker Compose.
+    # Os dois caminhos permitem iniciar a partir de backend/ ou da raiz.
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:./.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT}/${DB_NAME}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+logging:
+  level:
+    # Mostra no console o SQL gerado pelo Hibernate.
+    org.hibernate.SQL: debug
