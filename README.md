@@ -10,6 +10,7 @@ Sistema para pousadas com uma landing page de acomodações e um painel interno 
 
 Java 25, Spring Boot 4, Spring Security (JWT), PostgreSQL 17, Flyway, Maven e Testcontainers.
 No front-end: React 19 com JavaScript, React Router, Vite e Vitest.
+Para publicação: Docker Compose e Caddy.
 
 ## Como executar
 
@@ -45,6 +46,11 @@ Pré-requisitos: JDK 25, Node.js 22.12 ou superior e Docker em execução.
 
    O site abre em <http://localhost:5173> e o painel em <http://localhost:5173/painel>.
    As chamadas a `/api` são encaminhadas para a API na porta 8080.
+
+## Publicação
+
+O `docker-compose.prod.yml` executa o sistema completo com HTTPS: site, API e banco.
+O passo a passo está em [docs/publicacao.md](docs/publicacao.md).
 
 ## API
 

@@ -1,7 +1,8 @@
-# Segredos: apenas o .env.example é versionado
+# Segredos: apenas os modelos são versionados
 .env
 .env.*
 !.env.example
+!.env.producao.example
 
 # Java / Maven
 target/
