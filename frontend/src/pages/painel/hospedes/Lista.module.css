@@ -1,0 +1,25 @@
+.busca {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.busca label {
+  flex: 1 1 14rem;
+  max-width: 24rem;
+}
+
+.total {
+  margin-top: 1.5rem;
+  color: var(--cor-texto-suave);
+}
+
+.total + :global(.tabela) {
+  margin-top: 0.5rem;
+}
+
+.inteiro {
+  white-space: nowrap;
+}

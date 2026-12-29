@@ -15,6 +15,11 @@ export function formatarHora(hora) {
   return hora.slice(0, 5)
 }
 
+/** "11122233344" → "111.222.333-44". Outros documentos, como passaporte, ficam como estão. */
+export function formatarDocumento(documento) {
+  return documento.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3-$4')
+}
+
 /** (2, 'noite', 'noites') → "2 noites" */
 export function contar(quantidade, singular, plural) {
   return `${quantidade} ${quantidade === 1 ? singular : plural}`

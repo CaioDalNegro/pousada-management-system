@@ -94,12 +94,13 @@ a {
 /* Rótulo com o campo dentro. */
 .campo {
   display: grid;
+  align-content: start;
   gap: 0.25rem;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
-.campo input {
+.campo :is(input, select, textarea) {
   width: 100%;
   min-width: 0;
   height: 2.875rem;
@@ -111,6 +112,69 @@ a {
   background: var(--cor-superficie);
   border: 1px solid var(--cor-borda-campo);
   border-radius: calc(var(--raio) / 2);
+}
+
+.campo textarea {
+  height: auto;
+  padding-block: 0.5rem;
+  resize: vertical;
+}
+
+.campo [aria-invalid='true'] {
+  border-color: var(--cor-erro);
+}
+
+.campo small {
+  font-weight: 400;
+}
+
+/* Título da página com a ação principal ao lado. */
+.titulo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sucesso {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: var(--cor-destaque-suave);
+  border-radius: calc(var(--raio) / 2);
+}
+
+/* Em telas estreitas, a tabela rola sozinha, sem mover a página. */
+.tabela {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.tabela table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela :is(th, td) {
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.tabela thead {
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.tabela tbody tr {
+  border-top: 1px solid var(--cor-borda);
+}
+
+.tabela .numero {
+  text-align: right;
+  white-space: nowrap;
 }
 
 .erro {

@@ -34,11 +34,24 @@ export const rotas = [
             children: [
               { index: true, lazy: pagina(() => import('./pages/painel/Visao.jsx')) },
               { path: 'reservas', element: <EmConstrucao titulo="Reservas" /> },
-              { path: 'hospedes', element: <EmConstrucao titulo="Hóspedes" /> },
+              { path: 'hospedes', lazy: pagina(() => import('./pages/painel/hospedes/Lista.jsx')) },
+              { path: 'hospedes/novo', lazy: pagina(() => import('./pages/painel/hospedes/Novo.jsx')) },
+              { path: 'hospedes/:id', lazy: pagina(() => import('./pages/painel/hospedes/Edicao.jsx')) },
               {
                 lazy: pagina(() => import('./components/ExigeAdmin.jsx')),
                 children: [
-                  { path: 'acomodacoes', element: <EmConstrucao titulo="Acomodações" /> },
+                  {
+                    path: 'acomodacoes',
+                    lazy: pagina(() => import('./pages/painel/acomodacoes/Lista.jsx')),
+                  },
+                  {
+                    path: 'acomodacoes/nova',
+                    lazy: pagina(() => import('./pages/painel/acomodacoes/Nova.jsx')),
+                  },
+                  {
+                    path: 'acomodacoes/:id',
+                    lazy: pagina(() => import('./pages/painel/acomodacoes/Edicao.jsx')),
+                  },
                   { path: 'funcionarios', element: <EmConstrucao titulo="Funcionários" /> },
                 ],
               },
