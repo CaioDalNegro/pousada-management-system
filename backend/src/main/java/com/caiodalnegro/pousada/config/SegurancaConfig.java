@@ -43,7 +43,8 @@ import jakarta.servlet.DispatcherType;
  */
 @Configuration
 // Ativa a leitura das propriedades e disponibiliza cada record como um bean.
-@EnableConfigurationProperties({ AdminInicialProperties.class, JwtProperties.class, SessaoProperties.class })
+@EnableConfigurationProperties({ AdminInicialProperties.class, JwtProperties.class, LimiteLoginProperties.class,
+		SessaoProperties.class })
 public class SegurancaConfig {
 
 	/**

@@ -25,6 +25,7 @@ import com.caiodalnegro.pousada.dto.TrocaSenhaRequest;
 import com.caiodalnegro.pousada.service.AuthService;
 import com.caiodalnegro.pousada.service.FuncionarioService;
 
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 
 /** Recebe as requisições de autenticação e delega as regras ao {@link AuthService}. */
@@ -48,8 +49,10 @@ public class AuthController {
 	// @Valid aplica as validações do DTO antes de o método ser executado.
 	@PostMapping("/login")
 	public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request,
-			@CookieValue(name = COOKIE_SESSAO, required = false) String sessaoAnterior) {
-		AuthService.LoginRealizado login = authService.login(request, sessaoAnterior);
+			@CookieValue(name = COOKIE_SESSAO, required = false) String sessaoAnterior,
+			HttpServletRequest requisicao) {
+		AuthService.LoginRealizado login = authService.login(request, sessaoAnterior,
+				requisicao.getRemoteAddr());
 		return ResponseEntity.ok()
 				.header(HttpHeaders.SET_COOKIE, criarCookie(login.tokenSessao(), sessaoProperties.validade()))
 				.body(login.resposta());

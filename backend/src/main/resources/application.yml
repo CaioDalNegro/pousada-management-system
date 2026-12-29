@@ -26,6 +26,14 @@ app:
     # Tempo máximo até um novo login. Enquanto isso, os tokens são renovados.
     validade: 12h
     cookie-seguro: true
+  limite-login:
+    # Tentativas sem sucesso aceitas a cada janela. Ao atingir um dos limites, é preciso esperar.
+    janela: 15m
+    por-email-ip: 5
+    # Mais alto, porque toda a pousada costuma compartilhar o mesmo IP.
+    por-ip: 30
+    # Contra ataques vindos de muitos IPs. Se fosse baixo, qualquer um poderia bloquear uma conta.
+    por-email: 100
 
 management:
   endpoints:

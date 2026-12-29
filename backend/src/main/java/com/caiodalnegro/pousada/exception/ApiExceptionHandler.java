@@ -63,6 +63,18 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 		return responder(HttpStatus.CONFLICT, ex.getMessage());
 	}
 
+	@ExceptionHandler(LimiteExcedidoException.class)
+	ResponseEntity<ProblemDetail> tratarLimiteExcedido(LimiteExcedidoException ex) {
+		// Arredonda para cima: ao fim do tempo informado, a espera já terminou.
+		long segundos = ex.getEspera().plusMillis(999).toSeconds();
+		long minutos = (segundos + 59) / 60;
+		String detalhe = "Muitas tentativas de login. Tente novamente em %d %s."
+				.formatted(minutos, minutos == 1 ? "minuto" : "minutos");
+		return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+				.header(HttpHeaders.RETRY_AFTER, String.valueOf(segundos))
+				.body(ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS, detalhe));
+	}
+
 	/**
 	 * Falhas inesperadas: o detalhe técnico vai para o log, nunca para o cliente.
 	 * Inclui falhas internas durante o login, como o banco fora do ar.

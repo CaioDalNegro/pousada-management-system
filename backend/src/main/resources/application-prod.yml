@@ -5,3 +5,8 @@ spring:
     url: ${DB_URL}
     username: ${DB_USER}
     password: ${DB_PASSWORD}
+
+server:
+  # Atrás do servidor de HTTPS, lê o IP do visitante no cabeçalho X-Forwarded-For. O Tomcat só
+  # confia no cabeçalho se a conexão vier de um endereço de rede interna.
+  forward-headers-strategy: native

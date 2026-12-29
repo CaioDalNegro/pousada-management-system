@@ -80,6 +80,9 @@ Pré-requisitos: JDK 25, Node.js 22.12 ou superior e Docker em execução.
 | `POST /api/reservas/{id}/checkout` | Equipe | Registra a saída |
 | `POST /api/reservas/{id}/cancelamento` | Equipe | Cancela a reserva. Exige `motivo` |
 
+Após 5 tentativas de login sem sucesso para o mesmo e-mail, a API responde 429 e informa quanto esperar, até 15 minutos.
+Os limites ficam em `app.limite-login`, no `application.yml`.
+
 As datas usam o formato `AAAA-MM-DD`. As rotas que não são públicas exigem o cabeçalho `Authorization: Bearer <token>`.
 
 ## Testes

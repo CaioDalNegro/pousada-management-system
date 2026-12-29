@@ -28,13 +28,15 @@ public class FuncionarioService {
 	private final FuncionarioRepository funcionarioRepository; 	// Repositório de funcionários, para persistência e consulta.
 	private final PasswordEncoder passwordEncoder;				// Codificador de senhas, para armazenar apenas hashes.
 	private final SessaoService sessaoService;					// Sessões abertas, para desconectar o funcionário.
+	private final LimiteLoginService limiteLoginService;		// Tentativas de login, para liberar quem foi bloqueado.
 
 	// Construtor que injeta o repositório de funcionários e o codificador de senhas.
 	public FuncionarioService(FuncionarioRepository funcionarioRepository, PasswordEncoder passwordEncoder,
-			SessaoService sessaoService) {
+			SessaoService sessaoService, LimiteLoginService limiteLoginService) {
 		this.funcionarioRepository = funcionarioRepository;
 		this.passwordEncoder = passwordEncoder;
 		this.sessaoService = sessaoService;
+		this.limiteLoginService = limiteLoginService;
 	}
 
 	/** Inclui as contas desativadas, para que possam ser reativadas. */
@@ -92,8 +94,10 @@ public class FuncionarioService {
 	// Redefinição de senha de um funcionário existente, sem exigir a senha atual. Usado apenas por administradores.
 	@Transactional
 	public void redefinirSenha(Long id, String novaSenha) {
-		buscarEntidade(id).alterarSenha(gerarHash(novaSenha));
+		Funcionario funcionario = buscarEntidade(id);
+		funcionario.alterarSenha(gerarHash(novaSenha));
 		sessaoService.encerrarTodas(id);
+		limiteLoginService.liberar(funcionario.getEmail());
 	}
 
 	// Redefinição de senha do próprio funcionário, exigindo a senha atual. Usado apenas pelo próprio funcionário.
