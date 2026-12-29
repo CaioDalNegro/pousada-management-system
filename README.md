@@ -2,8 +2,8 @@
 
 Sistema para pousadas com uma landing page de acomodações e um painel interno para a equipe.
 
-> Em desenvolvimento. A API já tem login, acomodações, hóspedes e reservas. A gestão de
-> funcionários, a landing page e o painel ainda não foram implementados.
+> Em desenvolvimento. A API já tem login, funcionários, acomodações, hóspedes e reservas.
+> A landing page e o painel ainda não foram implementados.
 
 ## Tecnologias
 
@@ -39,6 +39,14 @@ Pré-requisitos: JDK 25 e Docker em execução.
 |---|---|---|
 | `POST /api/auth/login` | Público | Recebe `email` e `senha` e devolve um token válido por 15 minutos |
 | `GET /api/auth/me` | Equipe | Dados do funcionário logado |
+| `PUT /api/auth/senha` | Equipe | Troca a própria senha. Exige `senhaAtual` e `novaSenha` |
+| `GET /api/funcionarios` | Administrador | Lista os funcionários |
+| `GET /api/funcionarios/{id}` | Administrador | Mostra um funcionário |
+| `POST /api/funcionarios` | Administrador | Cadastra um funcionário |
+| `PUT /api/funcionarios/{id}` | Administrador | Edita nome, e-mail e perfil |
+| `PUT /api/funcionarios/{id}/senha` | Administrador | Redefine a senha de um funcionário |
+| `POST /api/funcionarios/{id}/desativacao` | Administrador | Bloqueia o acesso |
+| `POST /api/funcionarios/{id}/ativacao` | Administrador | Libera o acesso |
 | `GET /api/acomodacoes` | Público | Lista as acomodações ativas |
 | `GET /api/acomodacoes/{id}` | Público | Mostra uma acomodação ativa |
 | `GET /api/acomodacoes/disponiveis` | Público | Acomodações livres. Recebe `entrada`, `saida` e, se quiser, `hospedes` |

@@ -23,14 +23,13 @@ import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtValidators;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
-import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
-import org.springframework.security.oauth2.server.resource.authentication.JwtGrantedAuthoritiesConverter;
 import org.springframework.security.web.AuthenticationEntryPoint;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
 import com.caiodalnegro.pousada.entity.Perfil;
+import com.caiodalnegro.pousada.security.FuncionarioJwtConverter;
 import com.caiodalnegro.pousada.security.TokenService;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
@@ -54,7 +53,7 @@ public class SegurancaConfig {
 	 * formato dos demais erros da API.
 	 */
 	@Bean
-	SecurityFilterChain securityFilterChain(HttpSecurity http,
+	SecurityFilterChain securityFilterChain(HttpSecurity http, FuncionarioJwtConverter jwtConverter,
 			@Qualifier("handlerExceptionResolver") HandlerExceptionResolver resolver) throws Exception {
 		AuthenticationEntryPoint naoAutenticado = (request, response, ex) -> resolver.resolveException(request,
 				response, null, ex);
@@ -70,11 +69,12 @@ public class SegurancaConfig {
 						// A ordem importa: vale a primeira regra que combinar com a requisição.
 						.requestMatchers(HttpMethod.GET, "/api/acomodacoes", "/api/acomodacoes/*").permitAll()
 						.requestMatchers("/api/acomodacoes/**").hasRole(Perfil.ADMIN.name())
+						.requestMatchers("/api/funcionarios/**").hasRole(Perfil.ADMIN.name())
 						// Bloqueado por padrão: uma rota nova nasce protegida.
 						.anyRequest().authenticated())
 				// Lê e valida o token do cabeçalho "Authorization: Bearer".
 				.oauth2ResourceServer(servidor -> servidor
-						.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtAuthenticationConverter()))
+						.jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter))
 						.authenticationEntryPoint(naoAutenticado)
 						.accessDeniedHandler(acessoNegado))
 				.exceptionHandling(erros -> erros
@@ -124,17 +124,6 @@ public class SegurancaConfig {
 				.build();
 		decoder.setJwtValidator(JwtValidators.createDefaultWithIssuer(TokenService.EMISSOR));
 		return decoder;
-	}
-
-	/** Transforma o campo "perfil" do token em uma permissão, como ROLE_ADMIN. */
-	private JwtAuthenticationConverter jwtAuthenticationConverter() {
-		JwtGrantedAuthoritiesConverter perfis = new JwtGrantedAuthoritiesConverter();
-		perfis.setAuthoritiesClaimName(TokenService.CLAIM_PERFIL);
-		perfis.setAuthorityPrefix("ROLE_");
-
-		JwtAuthenticationConverter converter = new JwtAuthenticationConverter();
-		converter.setJwtGrantedAuthoritiesConverter(perfis);
-		return converter;
 	}
 
 	private SecretKey chave(JwtProperties properties) {

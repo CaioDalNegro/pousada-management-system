@@ -70,6 +70,17 @@ public class Funcionario {
 		return email.strip().toLowerCase(Locale.ROOT);
 	}
 
+	public void atualizar(String nome, String email, Perfil perfil) {
+		this.nome = nome.strip();
+		this.email = normalizarEmail(email);
+		this.perfil = perfil;
+	}
+
+	/** Recebe o hash, nunca a senha original. */
+	public void alterarSenha(String senhaHash) {
+		this.senhaHash = senhaHash;
+	}
+
 	/** Bloqueia o acesso sem apagar o histórico do funcionário. */
 	public void desativar() {
 		this.ativo = false;
