@@ -1,0 +1,5 @@
+# Usado somente pelos testes automatizados.
+app:
+  jwt:
+    # Chave sem valor real: não é usada em nenhum outro ambiente.
+    secret: chave-usada-somente-nos-testes-automatizados

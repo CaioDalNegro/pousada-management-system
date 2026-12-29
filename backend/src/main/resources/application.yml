@@ -18,6 +18,10 @@ app:
     nome: ${ADMIN_NOME:}
     email: ${ADMIN_EMAIL:}
     senha: ${ADMIN_SENHA:}
+  jwt:
+    # Chave que assina os tokens. A aplicação não inicia sem ela.
+    secret: ${JWT_SECRET}
+    validade: 15m
 
 management:
   endpoints:

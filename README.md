@@ -13,6 +13,7 @@ Java 25, Spring Boot 4, PostgreSQL 17, Flyway, Maven e Testcontainers.
 Pré-requisitos: JDK 25 e Docker em execução.
 
 1. Copie `.env.example` para `.env` e defina a senha do banco e os dados do primeiro administrador.
+   Em `JWT_SECRET`, use um texto aleatório com pelo menos 32 caracteres.
    O administrador é criado ao iniciar a API, somente se ainda não existir nenhum.
 2. Na raiz do projeto, inicie o banco:
 
