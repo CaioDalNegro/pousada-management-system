@@ -3,15 +3,16 @@
 Sistema para pousadas com uma landing page de acomodações e um painel interno para a equipe.
 
 > Em desenvolvimento. A API já tem login, funcionários, acomodações, hóspedes e reservas.
-> A landing page e o painel ainda não foram implementados.
+> A landing page está pronta, com dados provisórios. O painel já tem login; suas telas estão em construção.
 
 ## Tecnologias
 
 Java 25, Spring Boot 4, Spring Security (JWT), PostgreSQL 17, Flyway, Maven e Testcontainers.
+No front-end: React 19 com JavaScript, React Router, Vite e Vitest.
 
 ## Como executar
 
-Pré-requisitos: JDK 25 e Docker em execução.
+Pré-requisitos: JDK 25, Node.js 22.12 ou superior e Docker em execução.
 
 1. Copie `.env.example` para `.env` e defina a senha do banco e os dados do primeiro administrador.
    Em `JWT_SECRET`, use um texto aleatório com pelo menos 32 caracteres.
@@ -33,11 +34,24 @@ Pré-requisitos: JDK 25 e Docker em execução.
 
 4. Acesse <http://localhost:8080/actuator/health>. A resposta deve conter `"status":"UP"`.
 
+5. Em outro terminal, inicie o front-end:
+
+   ```bash
+   cd frontend
+   npm install
+   npm run dev
+   ```
+
+   O site abre em <http://localhost:5173> e o painel em <http://localhost:5173/painel>.
+   As chamadas a `/api` são encaminhadas para a API na porta 8080.
+
 ## API
 
 | Rota | Acesso | Descrição |
 |---|---|---|
 | `POST /api/auth/login` | Público | Recebe `email` e `senha` e devolve um token válido por 15 minutos |
+| `POST /api/auth/renovacao` | Cookie da sessão | Devolve um novo token, por até 12 horas após o login |
+| `POST /api/auth/logout` | Cookie da sessão | Encerra a sessão |
 | `GET /api/auth/me` | Equipe | Dados do funcionário logado |
 | `PUT /api/auth/senha` | Equipe | Troca a própria senha. Exige `senhaAtual` e `novaSenha` |
 | `GET /api/funcionarios` | Administrador | Lista os funcionários |
@@ -69,11 +83,17 @@ As datas usam o formato `AAAA-MM-DD`. As rotas que não são públicas exigem o 
 
 ## Testes
 
-Os testes usam um PostgreSQL temporário, por isso o Docker precisa estar em execução.
+Os testes do back-end usam um PostgreSQL temporário, por isso o Docker precisa estar em execução.
 
 ```bash
 cd backend
 ./mvnw test
+```
+
+```bash
+cd frontend
+npm run lint
+npm test
 ```
 
 ## Origem

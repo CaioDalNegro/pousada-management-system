@@ -27,11 +27,14 @@ public class FuncionarioService {
 
 	private final FuncionarioRepository funcionarioRepository; 	// Repositório de funcionários, para persistência e consulta.
 	private final PasswordEncoder passwordEncoder;				// Codificador de senhas, para armazenar apenas hashes.
+	private final SessaoService sessaoService;					// Sessões abertas, para desconectar o funcionário.
 
 	// Construtor que injeta o repositório de funcionários e o codificador de senhas.
-	public FuncionarioService(FuncionarioRepository funcionarioRepository, PasswordEncoder passwordEncoder) {
+	public FuncionarioService(FuncionarioRepository funcionarioRepository, PasswordEncoder passwordEncoder,
+			SessaoService sessaoService) {
 		this.funcionarioRepository = funcionarioRepository;
 		this.passwordEncoder = passwordEncoder;
+		this.sessaoService = sessaoService;
 	}
 
 	/** Inclui as contas desativadas, para que possam ser reativadas. */
@@ -74,6 +77,7 @@ public class FuncionarioService {
 		Funcionario funcionario = buscarEntidade(id);
 		exigirOutroAdministrador(funcionario, administradores);
 		funcionario.desativar();
+		sessaoService.encerrarTodas(id);
 		return FuncionarioResponse.de(funcionario);
 	}
 
@@ -89,16 +93,19 @@ public class FuncionarioService {
 	@Transactional
 	public void redefinirSenha(Long id, String novaSenha) {
 		buscarEntidade(id).alterarSenha(gerarHash(novaSenha));
+		sessaoService.encerrarTodas(id);
 	}
 
 	// Redefinição de senha do próprio funcionário, exigindo a senha atual. Usado apenas pelo próprio funcionário.
 	@Transactional
-	public void trocarPropriaSenha(Long id, TrocaSenhaRequest request) {
+	public void trocarPropriaSenha(Long id, TrocaSenhaRequest request, String sessaoAtual) {
 		Funcionario funcionario = buscarEntidade(id);
 		if (!passwordEncoder.matches(request.senhaAtual(), funcionario.getSenhaHash())) {
 			throw new DadosInvalidosException("A senha atual está incorreta.");
 		}
 		funcionario.alterarSenha(gerarHash(request.novaSenha()));
+		// Desconecta os outros navegadores, para o caso de a senha antiga ter vazado.
+		sessaoService.encerrarOutras(id, sessaoAtual);
 	}
 
 	// Bloqueia os administradores ativos, para que não possam ser desativados ou excluídos.

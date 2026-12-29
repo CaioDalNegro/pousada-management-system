@@ -20,21 +20,37 @@ public class AuthService {
 	private final AuthenticationManager authenticationManager;
 	private final FuncionarioRepository funcionarioRepository;
 	private final TokenService tokenService;
+	private final SessaoService sessaoService;
 
 	public AuthService(AuthenticationManager authenticationManager, FuncionarioRepository funcionarioRepository,
-			TokenService tokenService) {
+			TokenService tokenService, SessaoService sessaoService) {
 		this.authenticationManager = authenticationManager;
 		this.funcionarioRepository = funcionarioRepository;
 		this.tokenService = tokenService;
+		this.sessaoService = sessaoService;
 	}
 
-	public LoginResponse login(LoginRequest request) {
+	/** Resultado do login: a resposta vai no corpo, e o token da sessão, em um cookie. */
+	public record LoginRealizado(LoginResponse resposta, String tokenSessao) {
+	}
+
+	/** @param sessaoAnterior sessão que já estava aberta no navegador, ou null */
+	public LoginRealizado login(LoginRequest request, String sessaoAnterior) {
 		// Lança uma exceção se as credenciais forem inválidas ou a conta estiver desativada.
 		Authentication autenticacao = authenticationManager.authenticate(
 				UsernamePasswordAuthenticationToken.unauthenticated(request.email(), request.senha()));
 
 		Funcionario funcionario = funcionarioRepository.findByEmail(autenticacao.getName()).orElseThrow();
-		return tokenService.gerar(funcionario);
+		sessaoService.encerrar(sessaoAnterior);
+		return new LoginRealizado(tokenService.gerar(funcionario), sessaoService.abrir(funcionario));
+	}
+
+	public LoginResponse renovar(String tokenSessao) {
+		return tokenService.gerar(sessaoService.buscarFuncionario(tokenSessao));
+	}
+
+	public void logout(String tokenSessao) {
+		sessaoService.encerrar(tokenSessao);
 	}
 
 	public FuncionarioResponse buscarLogado(Long funcionarioId) {

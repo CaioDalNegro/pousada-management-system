@@ -43,7 +43,7 @@ import jakarta.servlet.DispatcherType;
  */
 @Configuration
 // Ativa a leitura das propriedades e disponibiliza cada record como um bean.
-@EnableConfigurationProperties({ AdminInicialProperties.class, JwtProperties.class })
+@EnableConfigurationProperties({ AdminInicialProperties.class, JwtProperties.class, SessaoProperties.class })
 public class SegurancaConfig {
 
 	/**
@@ -65,6 +65,8 @@ public class SegurancaConfig {
 						// Encaminhamento interno do servidor para a página de erro.
 						.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+						// Identificam a sessão pelo cookie, pois o token de acesso pode já ter expirado.
+						.requestMatchers(HttpMethod.POST, "/api/auth/renovacao", "/api/auth/logout").permitAll()
 						.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
 						// A ordem importa: vale a primeira regra que combinar com a requisição.
 						.requestMatchers(HttpMethod.GET, "/api/acomodacoes", "/api/acomodacoes/*").permitAll()
@@ -82,8 +84,8 @@ public class SegurancaConfig {
 						.accessDeniedHandler(acessoNegado))
 				// O servidor não guarda sessão: cada requisição se identifica pelo token.
 				.sessionManagement(sessao -> sessao.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-				// CSRF explora cookies enviados automaticamente; aqui o token vai em um cabeçalho.
-				// Reavaliar quando o refresh token em cookie for adicionado.
+				// CSRF explora cookies enviados automaticamente por outros sites. Aqui as rotas usam um
+				// cabeçalho, e o cookie da sessão é SameSite=Strict e só chega a /api/auth.
 				.csrf(AbstractHttpConfigurer::disable)
 				.logout(AbstractHttpConfigurer::disable)
 				.build();

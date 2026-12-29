@@ -22,6 +22,10 @@ app:
     # Chave que assina os tokens. A aplicação não inicia sem ela.
     secret: ${JWT_SECRET}
     validade: 15m
+  sessao:
+    # Tempo máximo até um novo login. Enquanto isso, os tokens são renovados.
+    validade: 12h
+    cookie-seguro: true
 
 management:
   endpoints:

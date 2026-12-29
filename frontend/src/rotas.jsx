@@ -1,8 +1,14 @@
 import Carregando from './components/Carregando.jsx'
+import EmConstrucao from './components/EmConstrucao.jsx'
 import SiteLayout from './layouts/SiteLayout.jsx'
 import ErroInesperado from './pages/ErroInesperado.jsx'
 import NaoEncontrada from './pages/NaoEncontrada.jsx'
 import Inicio from './pages/site/Inicio.jsx'
+
+/** Baixa a página somente ao acessá-la, para que o painel não pese no site. */
+function pagina(importar) {
+  return async () => ({ Component: (await importar()).default })
+}
 
 /** Páginas do sistema. O site é público; o painel é da equipe. */
 export const rotas = [
@@ -19,12 +25,24 @@ export const rotas = [
       },
       {
         path: '/painel',
-        // Baixado somente ao acessar o painel, para não pesar no site.
-        lazy: async () => ({ Component: (await import('./layouts/PainelLayout.jsx')).default }),
+        lazy: pagina(() => import('./components/SessaoProvider.jsx')),
         children: [
+          { path: 'entrar', lazy: pagina(() => import('./pages/painel/Entrar.jsx')) },
           {
-            index: true,
-            lazy: async () => ({ Component: (await import('./pages/painel/Visao.jsx')).default }),
+            // Daqui para baixo, somente com login.
+            lazy: pagina(() => import('./layouts/PainelLayout.jsx')),
+            children: [
+              { index: true, lazy: pagina(() => import('./pages/painel/Visao.jsx')) },
+              { path: 'reservas', element: <EmConstrucao titulo="Reservas" /> },
+              { path: 'hospedes', element: <EmConstrucao titulo="Hóspedes" /> },
+              {
+                lazy: pagina(() => import('./components/ExigeAdmin.jsx')),
+                children: [
+                  { path: 'acomodacoes', element: <EmConstrucao titulo="Acomodações" /> },
+                  { path: 'funcionarios', element: <EmConstrucao titulo="Funcionários" /> },
+                ],
+              },
+            ],
           },
         ],
       },

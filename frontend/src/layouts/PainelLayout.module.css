@@ -1,21 +1,109 @@
 .pagina {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
   min-height: 100vh;
 }
 
-.cabecalho {
+.lateral {
+  position: sticky;
+  top: 0;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1rem 1.5rem;
+  flex-direction: column;
+  gap: 1.5rem;
+  height: 100vh;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
   color: #fff;
   background: var(--cor-destaque);
 }
 
-.cabecalho a {
+.lateral :focus-visible {
+  outline-color: #fff;
+}
+
+.marca {
+  padding-inline: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.menu {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.menu a {
+  padding: 0.5rem 0.75rem;
   color: inherit;
+  text-decoration: none;
+  border-radius: calc(var(--raio) / 2);
+}
+
+.menu a:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+/* O React Router marca assim o item da página atual. */
+.menu a[aria-current='page'] {
+  font-weight: 600;
+  background: var(--cor-destaque-forte);
+}
+
+.conta {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-inline: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.conta small {
+  display: block;
+  color: var(--cor-destaque-suave);
+}
+
+.conta a,
+.conta button {
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
 .conteudo {
-  padding: 2rem 1.5rem;
+  padding: 2rem;
+}
+
+/* No celular, a barra lateral vira um cabeçalho. */
+@media (max-width: 48rem) {
+  .pagina {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .lateral {
+    position: static;
+    gap: 1rem;
+    height: auto;
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .conta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0;
+  }
+
+  .conteudo {
+    padding: 1.5rem;
+  }
 }

@@ -1,0 +1,22 @@
+.pagina {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: var(--cor-destaque-suave);
+}
+
+.formulario {
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 24rem;
+  padding: 2rem;
+  background: var(--cor-superficie);
+  border-radius: var(--raio);
+}
+
+.descricao {
+  margin-top: 0.25rem;
+  color: var(--cor-texto-suave);
+}

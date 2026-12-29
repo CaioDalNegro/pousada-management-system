@@ -26,11 +26,11 @@ export default function FormularioBusca({ inicial, aoBuscar }) {
   // O navegador confere os campos obrigatórios e os limites antes de enviar.
   return (
     <form className={estilos.formulario} onSubmit={enviar}>
-      <label>
+      <label className="campo">
         Entrada
         <input type="date" required min={hoje()} value={entrada} onChange={mudarEntrada} />
       </label>
-      <label>
+      <label className="campo">
         Saída
         <input
           type="date"
@@ -40,7 +40,7 @@ export default function FormularioBusca({ inicial, aoBuscar }) {
           onChange={(evento) => setSaida(evento.target.value)}
         />
       </label>
-      <label>
+      <label className="campo">
         Hóspedes
         <input
           type="number"

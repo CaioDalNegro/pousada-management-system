@@ -57,13 +57,6 @@ test('depois de uma falha, é possível tentar novamente', async () => {
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
 })
 
-test('o painel tem a própria moldura', async () => {
-  abrir('/painel')
-
-  expect(await screen.findByRole('heading', { name: 'Painel' })).toBeInTheDocument()
-  expect(screen.getByRole('link', { name: 'Ver site' })).toBeInTheDocument()
-})
-
 test('um endereço desconhecido mostra a página não encontrada', async () => {
   abrir('/nao-existe')
 

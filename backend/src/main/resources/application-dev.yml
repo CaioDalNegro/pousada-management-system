@@ -15,3 +15,8 @@ logging:
   level:
     # Mostra no console o SQL gerado pelo Hibernate.
     org.hibernate.SQL: debug
+
+app:
+  sessao:
+    # O ambiente local usa HTTP, e nem todo navegador aceita cookie seguro nele.
+    cookie-seguro: false

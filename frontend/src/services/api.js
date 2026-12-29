@@ -19,14 +19,17 @@ const ERRO_GENERICO = 'Não foi possível concluir a operação. Tente novamente
  * Ponto único de comunicação com o back-end.
  *
  * @param {string} caminho rota sem o prefixo /api, como "/acomodacoes"
- * @param {{ metodo?: string, corpo?: object, parametros?: object, signal?: AbortSignal }} opcoes
+ * @param {{ metodo?: string, corpo?: object, parametros?: object, token?: string, signal?: AbortSignal }} opcoes
  */
-export async function chamarApi(caminho, { metodo = 'GET', corpo, parametros, signal } = {}) {
+export async function chamarApi(caminho, { metodo = 'GET', corpo, parametros, token, signal } = {}) {
   let resposta
   try {
     resposta = await fetch(`/api${caminho}${montarConsulta(parametros)}`, {
       method: metodo,
-      headers: corpo ? { 'Content-Type': 'application/json' } : undefined,
+      headers: {
+        ...(corpo && { 'Content-Type': 'application/json' }),
+        ...(token && { Authorization: `Bearer ${token}` }),
+      },
       body: corpo ? JSON.stringify(corpo) : undefined,
       signal,
     })
