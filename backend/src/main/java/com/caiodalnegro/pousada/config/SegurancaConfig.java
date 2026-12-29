@@ -30,6 +30,7 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.access.AccessDeniedHandler;
 import org.springframework.web.servlet.HandlerExceptionResolver;
 
+import com.caiodalnegro.pousada.entity.Perfil;
 import com.caiodalnegro.pousada.security.TokenService;
 import com.nimbusds.jose.jwk.source.ImmutableSecret;
 
@@ -66,6 +67,9 @@ public class SegurancaConfig {
 						.dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
 						.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll()
+						// A ordem importa: vale a primeira regra que combinar com a requisição.
+						.requestMatchers(HttpMethod.GET, "/api/acomodacoes", "/api/acomodacoes/*").permitAll()
+						.requestMatchers("/api/acomodacoes/**").hasRole(Perfil.ADMIN.name())
 						// Bloqueado por padrão: uma rota nova nasce protegida.
 						.anyRequest().authenticated())
 				// Lê e valida o token do cabeçalho "Authorization: Bearer".

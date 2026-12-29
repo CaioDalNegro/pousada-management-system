@@ -48,6 +48,16 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 		return responder(HttpStatus.FORBIDDEN, "Você não tem permissão para esta ação.");
 	}
 
+	@ExceptionHandler(RecursoNaoEncontradoException.class)
+	ResponseEntity<ProblemDetail> tratarNaoEncontrado(RecursoNaoEncontradoException ex) {
+		return responder(HttpStatus.NOT_FOUND, ex.getMessage());
+	}
+
+	@ExceptionHandler(ConflitoException.class)
+	ResponseEntity<ProblemDetail> tratarConflito(ConflitoException ex) {
+		return responder(HttpStatus.CONFLICT, ex.getMessage());
+	}
+
 	/**
 	 * Falhas inesperadas: o detalhe técnico vai para o log, nunca para o cliente.
 	 * Inclui falhas internas durante o login, como o banco fora do ar.
