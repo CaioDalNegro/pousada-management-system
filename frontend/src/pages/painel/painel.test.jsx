@@ -3,12 +3,14 @@ import { createMemoryRouter, RouterProvider } from 'react-router'
 import { expect, test, vi } from 'vitest'
 
 import { criarToken, simularApi } from '../../test/apiFalsa.js'
+import { hoje } from '../../utils/datas.js'
 
 const ANA = { id: 1, nome: 'Ana Lima', email: 'ana@teste.com', perfil: 'RECEPCIONISTA', ativo: true }
 
 /** API com a sessão aberta, ou fechada se funcionario for null. */
 function apiCom(funcionario, outrasRotas) {
   let conectado = funcionario
+  const semReservas = () => [200, { itens: [], totalItens: 0, totalPaginas: 0 }]
   return simularApi({
     'POST /auth/renovacao': () => (conectado ? [200, { token: criarToken(conectado.id) }] : [401]),
     'GET /auth/me': () => [200, conectado],
@@ -23,6 +25,8 @@ function apiCom(funcionario, outrasRotas) {
       conectado = null
       return [204]
     },
+    [`GET /reservas?status=CONFIRMADA&ate=${hoje()}&tamanho=100`]: semReservas,
+    [`GET /reservas?status=HOSPEDADA&ate=${hoje()}&tamanho=100`]: semReservas,
     ...outrasRotas,
   })
 }
@@ -81,7 +85,7 @@ test('a recepção não vê nem abre as páginas do administrador', async () => 
 })
 
 test('o administrador vê o menu completo', async () => {
-  apiCom({ ...ANA, perfil: 'ADMIN' })
+  apiCom({ ...ANA, perfil: 'ADMIN' }, { 'GET /funcionarios': () => [200, []] })
   await abrir('/painel/funcionarios')
 
   expect(await screen.findByRole('heading', { name: 'Funcionários' })).toBeInTheDocument()

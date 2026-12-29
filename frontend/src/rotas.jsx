@@ -1,5 +1,4 @@
 import Carregando from './components/Carregando.jsx'
-import EmConstrucao from './components/EmConstrucao.jsx'
 import SiteLayout from './layouts/SiteLayout.jsx'
 import ErroInesperado from './pages/ErroInesperado.jsx'
 import NaoEncontrada from './pages/NaoEncontrada.jsx'
@@ -33,7 +32,10 @@ export const rotas = [
             lazy: pagina(() => import('./layouts/PainelLayout.jsx')),
             children: [
               { index: true, lazy: pagina(() => import('./pages/painel/Visao.jsx')) },
-              { path: 'reservas', element: <EmConstrucao titulo="Reservas" /> },
+              { path: 'senha', lazy: pagina(() => import('./pages/painel/Senha.jsx')) },
+              { path: 'reservas', lazy: pagina(() => import('./pages/painel/reservas/Lista.jsx')) },
+              { path: 'reservas/nova', lazy: pagina(() => import('./pages/painel/reservas/Nova.jsx')) },
+              { path: 'reservas/:id', lazy: pagina(() => import('./pages/painel/reservas/Detalhes.jsx')) },
               { path: 'hospedes', lazy: pagina(() => import('./pages/painel/hospedes/Lista.jsx')) },
               { path: 'hospedes/novo', lazy: pagina(() => import('./pages/painel/hospedes/Novo.jsx')) },
               { path: 'hospedes/:id', lazy: pagina(() => import('./pages/painel/hospedes/Edicao.jsx')) },
@@ -52,7 +54,18 @@ export const rotas = [
                     path: 'acomodacoes/:id',
                     lazy: pagina(() => import('./pages/painel/acomodacoes/Edicao.jsx')),
                   },
-                  { path: 'funcionarios', element: <EmConstrucao titulo="Funcionários" /> },
+                  {
+                    path: 'funcionarios',
+                    lazy: pagina(() => import('./pages/painel/funcionarios/Lista.jsx')),
+                  },
+                  {
+                    path: 'funcionarios/novo',
+                    lazy: pagina(() => import('./pages/painel/funcionarios/Novo.jsx')),
+                  },
+                  {
+                    path: 'funcionarios/:id',
+                    lazy: pagina(() => import('./pages/painel/funcionarios/Edicao.jsx')),
+                  },
                 ],
               },
             ],

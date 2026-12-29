@@ -1,0 +1,48 @@
+.dados {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem 2rem;
+  max-width: 52rem;
+  margin: 1.5rem 0 0;
+  padding: 1.5rem;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.dados dt {
+  color: var(--cor-texto-suave);
+  font-size: 0.875rem;
+}
+
+.dados dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.dica {
+  max-width: 40rem;
+  margin-top: 1.5rem;
+}
+
+.cancelamento {
+  max-width: 32rem;
+  margin-top: 1.5rem;
+}
+
+.cancelamento summary {
+  color: var(--cor-erro);
+  cursor: pointer;
+}
+
+.cancelamento form {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.cancelamento form > div {
+  width: 100%;
+}

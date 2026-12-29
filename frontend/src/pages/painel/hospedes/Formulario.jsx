@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 
 import Campo from '../../../components/Campo.jsx'
 import { useFormulario } from '../../../hooks/useFormulario.js'
@@ -14,10 +14,16 @@ const NOVO = { nome: '', documento: '', telefone: '', email: '' }
  */
 export default function Formulario({ hospede, salvar }) {
   const navigate = useNavigate()
+  // Endereço da reserva em andamento, quando o cadastro foi aberto a partir dela.
+  const voltarPara = useLocation().state?.voltarPara
   const { campo, enviar, enviando, erro } = useFormulario(
     hospede ? paraFormulario(hospede) : NOVO,
     async (valores) => {
-      const { nome } = await salvar({ ...valores, email: valores.email.trim() || null })
+      const { id, nome } = await salvar({ ...valores, email: valores.email.trim() || null })
+      if (voltarPara) {
+        navigate(`${voltarPara}&hospede=${id}`)
+        return
+      }
       navigate(LISTA, { state: { aviso: `${nome}: dados salvos.` } })
     },
   )
@@ -45,7 +51,7 @@ export default function Formulario({ hospede, salvar }) {
         <button type="submit" className="botao" disabled={enviando}>
           {enviando ? 'Salvando…' : 'Salvar'}
         </button>
-        <Link to={LISTA}>Cancelar</Link>
+        <Link to={voltarPara ?? LISTA}>Cancelar</Link>
       </div>
     </form>
   )

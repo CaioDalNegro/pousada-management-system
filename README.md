@@ -3,7 +3,8 @@
 Sistema para pousadas com uma landing page de acomodações e um painel interno para a equipe.
 
 > Em desenvolvimento. A API já tem login, funcionários, acomodações, hóspedes e reservas.
-> A landing page está pronta, com dados provisórios. O painel já tem login; suas telas estão em construção.
+> A landing page está pronta, com dados provisórios. O painel tem login,
+> reservas, hóspedes, acomodações e funcionários.
 
 ## Tecnologias
 

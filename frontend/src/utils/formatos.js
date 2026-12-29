@@ -1,5 +1,16 @@
 const moeda = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
 
+const dataHora = new Intl.DateTimeFormat('pt-BR', {
+  dateStyle: 'short',
+  timeStyle: 'short',
+  timeZone: 'America/Sao_Paulo',
+})
+
+/** "2027-01-10T17:30:00Z" → "10/01/2027, 14:30", no horário da pousada */
+export function formatarDataHora(momento) {
+  return dataHora.format(new Date(momento))
+}
+
 /** 490 → "R$ 490,00" */
 export function formatarMoeda(valor) {
   return moeda.format(valor)

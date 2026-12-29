@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, useLocation } from 'react-router'
 
 import { menuPainel } from '../config/menuPainel.js'
+import { perfis } from '../config/perfis.js'
 import { site } from '../config/site.js'
 import { useSessao } from '../contexts/SessaoContext.js'
 import estilos from './PainelLayout.module.css'
@@ -44,8 +45,9 @@ export default function PainelLayout() {
         <div className={estilos.conta}>
           <span>
             {funcionario.nome}
-            <small>{ehAdmin ? 'Administrador' : 'Recepção'}</small>
+            <small>{perfis[funcionario.perfil]}</small>
           </span>
+          <Link to="/painel/senha">Alterar senha</Link>
           <Link to="/">Ver site</Link>
           <button type="button" onClick={aoSair}>
             Sair

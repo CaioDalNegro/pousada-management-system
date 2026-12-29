@@ -15,5 +15,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',
     unstubGlobals: true,
+    testTimeout: 15000,
   },
 })

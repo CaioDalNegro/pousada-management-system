@@ -4,3 +4,11 @@ export const situacoesAcomodacao = {
   MANUTENCAO: 'Em manutenção',
   INATIVA: 'Inativa',
 }
+
+/** Etapas da reserva na API e como aparecem na tela. */
+export const statusReserva = {
+  CONFIRMADA: 'Confirmada',
+  HOSPEDADA: 'Hospedada',
+  FINALIZADA: 'Finalizada',
+  CANCELADA: 'Cancelada',
+}

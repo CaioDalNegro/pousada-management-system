@@ -43,6 +43,11 @@ export async function buscarFuncionario() {
   }
 }
 
+/** Troca a própria senha. Esta sessão continua, e a API encerra as dos outros navegadores. */
+export function trocarSenha(senhaAtual, novaSenha) {
+  return chamarComSessao('/auth/senha', { metodo: 'PUT', corpo: { senhaAtual, novaSenha } })
+}
+
 /** Como chamarApi, mas identificada. Renova o token quando ele falta ou expira. */
 export async function chamarComSessao(caminho, opcoes) {
   if (!token) {

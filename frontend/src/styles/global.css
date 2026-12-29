@@ -203,3 +203,14 @@ a {
 .botao:hover {
   background: var(--cor-destaque-forte);
 }
+
+/* Botão com aparência de link. */
+.botao-link {
+  padding: 0;
+  color: var(--cor-destaque);
+  font: inherit;
+  text-decoration: underline;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}

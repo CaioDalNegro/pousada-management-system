@@ -1,0 +1,6 @@
+.acao {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}

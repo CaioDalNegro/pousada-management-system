@@ -25,7 +25,11 @@ export default function SessaoProvider() {
     setAlterado(null)
   }, [])
 
-  const valor = useMemo(() => ({ funcionario, entrar, sair }), [funcionario, entrar, sair])
+  const valor = useMemo(
+    // atualizarConectado: para quando a pessoa edita os próprios dados.
+    () => ({ funcionario, entrar, sair, atualizarConectado: setAlterado }),
+    [funcionario, entrar, sair],
+  )
 
   if (carregando || erro) {
     return (

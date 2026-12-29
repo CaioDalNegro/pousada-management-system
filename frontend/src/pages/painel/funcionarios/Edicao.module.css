@@ -1,0 +1,12 @@
+/* Separa as ações imediatas do formulário, que só vale ao salvar. */
+.secao {
+  max-width: 40rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.secao h2 {
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
