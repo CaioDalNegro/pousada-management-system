@@ -53,6 +53,11 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 		return responder(HttpStatus.NOT_FOUND, ex.getMessage());
 	}
 
+	@ExceptionHandler(DadosInvalidosException.class)
+	ResponseEntity<ProblemDetail> tratarDadosInvalidos(DadosInvalidosException ex) {
+		return responder(HttpStatus.BAD_REQUEST, ex.getMessage());
+	}
+
 	@ExceptionHandler(ConflitoException.class)
 	ResponseEntity<ProblemDetail> tratarConflito(ConflitoException ex) {
 		return responder(HttpStatus.CONFLICT, ex.getMessage());

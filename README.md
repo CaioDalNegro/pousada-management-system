@@ -2,8 +2,8 @@
 
 Sistema para pousadas com uma landing page de acomodações e um painel interno para a equipe.
 
-> Em desenvolvimento. A API já tem login, acomodações e hóspedes. Reservas, landing page e painel
-> ainda não foram implementados.
+> Em desenvolvimento. A API já tem login, acomodações, hóspedes e reservas. A gestão de
+> funcionários, a landing page e o painel ainda não foram implementados.
 
 ## Tecnologias
 
@@ -41,6 +41,7 @@ Pré-requisitos: JDK 25 e Docker em execução.
 | `GET /api/auth/me` | Equipe | Dados do funcionário logado |
 | `GET /api/acomodacoes` | Público | Lista as acomodações ativas |
 | `GET /api/acomodacoes/{id}` | Público | Mostra uma acomodação ativa |
+| `GET /api/acomodacoes/disponiveis` | Público | Acomodações livres. Recebe `entrada`, `saida` e, se quiser, `hospedes` |
 | `GET /api/painel/acomodacoes` | Equipe | Lista todas as acomodações |
 | `POST /api/acomodacoes` | Administrador | Cadastra uma acomodação |
 | `PUT /api/acomodacoes/{id}` | Administrador | Edita uma acomodação |
@@ -49,8 +50,14 @@ Pré-requisitos: JDK 25 e Docker em execução.
 | `GET /api/hospedes/{id}` | Equipe | Mostra um hóspede |
 | `POST /api/hospedes` | Equipe | Cadastra um hóspede |
 | `PUT /api/hospedes/{id}` | Equipe | Edita um hóspede |
+| `GET /api/reservas` | Equipe | Lista as reservas. Aceita `status`, `de`, `ate`, `pagina` e `tamanho` |
+| `GET /api/reservas/{id}` | Equipe | Mostra uma reserva |
+| `POST /api/reservas` | Equipe | Cria uma reserva |
+| `POST /api/reservas/{id}/checkin` | Equipe | Registra a chegada |
+| `POST /api/reservas/{id}/checkout` | Equipe | Registra a saída |
+| `POST /api/reservas/{id}/cancelamento` | Equipe | Cancela a reserva. Exige `motivo` |
 
-As rotas que não são públicas exigem o cabeçalho `Authorization: Bearer <token>`.
+As datas usam o formato `AAAA-MM-DD`. As rotas que não são públicas exigem o cabeçalho `Authorization: Bearer <token>`.
 
 ## Testes
 
